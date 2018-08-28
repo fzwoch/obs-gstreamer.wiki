@@ -48,7 +48,7 @@ Configure "IO Patch" | "USB Routing", and ensure appropriate channel routing.  *
 
 *Note:* Prior to mixer firmware version 1.95, USB audio streaming was unreliable.  
 [Forum Link 1](https://community.allen-heath.com/forums/topic/qu-24-electrical-noises-during-streaming/page/7)  
-[1.95 Release Notes](https://www.allen-heath.com/media/Release-Notes-Qu-firmware-V1.95.pdf)
+[1.95 Release Notes](https://www.allen-heath.com/media/Release-Notes-Qu-firmware-V1.95.pdf)    
 [1.95 Support Forum](https://community.allen-heath.com/forums/topic/digital-noise-when-streaming-audio-via-usb-b)
 
 For instance, to capture `Mix9-10` on USB Channels 1-2, use this config:
