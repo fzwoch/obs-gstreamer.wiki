@@ -20,6 +20,7 @@ tcpserversrc host=0.0.0.0 port={port} ! queue ! matroskademux name=demux demux. 
 ```
 rpicamsrc name=videosrc keyframe-interval=10 shutter-speed=0 iso=600 drc=0 exposure-mode=1 metering-mode=1 awb_mode=6 bitrate=0 quantisation-parameter=22 do-timestamp=true ! h264parse ! video/x-h264,framerate=30/1,width=1280,height=720 ! mux. matroskamux name=mux ! queue ! tcpclientsink host={obs_ip_address} port={port}
 ```
+*Note:* This assumes https://github.com/thaytan/gst-rpicamsrc is installed on the RaspberryPi.  Please refer to the [README.MD](https://github.com/thaytan/gst-rpicamsrc/blob/master/README) in that repository for installation instructions.
 
 **On OBS-Gstreamer plugin:**
 ```
@@ -44,6 +45,11 @@ tcpserversrc host=0.0.0.0 port={port} ! queue ! matroskademux name=demux demux. 
 
 **On Mixer:** 
 Configure "IO Patch" | "USB Routing", and ensure appropriate channel routing.  *NOTE* which buses / channels are mapped to each of the 32 available USB channels.  
+
+*Note:* Prior to mixer firmware version 1.95, USB audio streaming was unreliable.  
+[Forum Link 1](https://community.allen-heath.com/forums/topic/qu-24-electrical-noises-during-streaming/page/7)  
+[1.95 Release Notes](https://www.allen-heath.com/media/Release-Notes-Qu-firmware-V1.95.pdf)
+[1.95 Support Forum](https://community.allen-heath.com/forums/topic/digital-noise-when-streaming-audio-via-usb-b)
 
 For instance, to capture `Mix9-10` on USB Channels 1-2, use this config:
 ![image](https://user-images.githubusercontent.com/11679900/44694436-6ccd8200-aa3b-11e8-8faf-948944fc2f07.png)
