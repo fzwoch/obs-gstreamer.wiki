@@ -3,35 +3,37 @@
 ## RaspberryPi Examples
 
 ### RaspberryPi with USB WebCam -> OBS Source:
-On RaspberryPi:
+**On RaspberryPi:**
 ```
 v4l2src extra-controls="c,gain=50,exposure_auto=1,focus_auto=0,focus_absolute=0,exposure_auto_priority=0,exposure_absolute=600,sharpness=200" do-timestamp=true ! image/jpeg,width=1280,height=720,framerate=30/1 ! mux. matroskamux name=mux ! queue ! tcpclientsink host={obs_ip_address} port={port}
 ```
 
-On OBS-Gstreamer plugin:
+*Note*: The v4l2 controls specified here may be discovered / listed by running `v4l2-ctl --all` from a terminal session on a machine with an attached v4l2 compliant device.  
+
+**On OBS-Gstreamer plugin:**
 ```
 tcpserversrc host=0.0.0.0 port={port} ! queue ! matroskademux name=demux demux. ! decodebin ! queue ! video.
 ```
 
 ### RaspberryPi Camera -> OBS Source:
-On RaspberryPi:
+**On RaspberryPi:**
 ```
 rpicamsrc name=videosrc keyframe-interval=10 shutter-speed=0 iso=600 drc=0 exposure-mode=1 metering-mode=1 awb_mode=6 bitrate=0 quantisation-parameter=22 do-timestamp=true ! h264parse ! video/x-h264,framerate=30/1,width=1280,height=720 ! mux. matroskamux name=mux ! queue ! tcpclientsink host={obs_ip_address} port={port}
 ```
 
-On OBS-Gstreamer plugin:
+**On OBS-Gstreamer plugin:**
 ```
 tcpserversrc host=0.0.0.0 port={port} ! queue ! matroskademux name=demux demux. ! decodebin ! queue ! video.
 ```
 
 ## Screencapture on remote machine
 
-On remote machine:
+**On remote machine:**
 ```
 ximagesrc name=videosrc use-damage=false !  videocrop left=1280 !  jpegenc ! image/jpeg,framerate=29/1 ! mux. matroskamux name=mux ! queue ! tcpclientsink host={obs_ip_address} port={port}
 ```
 
-On OBS-Gstreamer plugin:
+**On OBS-Gstreamer plugin:**
 ```
 tcpserversrc host=0.0.0.0 port={port} ! queue ! matroskademux name=demux demux. ! decodebin ! queue ! video.
 ```
@@ -40,12 +42,13 @@ tcpserversrc host=0.0.0.0 port={port} ! queue ! matroskademux name=demux demux. 
 
 ## Allen and Heath QU32 Source Example
 
-On Mixer, configure "IO Patch" | "USB Routing", and ensure appropriate channel routing.  *NOTE* which buses / channels are mapped to each of the 32 available USB channels.  
+**On Mixer:** 
+Configure "IO Patch" | "USB Routing", and ensure appropriate channel routing.  *NOTE* which buses / channels are mapped to each of the 32 available USB channels.  
 
 For instance, to capture `Mix9-10` on USB Channels 1-2, use this config:
 ![image](https://user-images.githubusercontent.com/11679900/44694436-6ccd8200-aa3b-11e8-8faf-948944fc2f07.png)
 
-On OBS:
+**On OBS:**
 ```
 videotestsrc pattern=18 ! video. alsasrc name=audiosrc device=hw:1 ! audio/x-raw,channels=32,layout=interleaved,rate=48000 ! queue ! deinterleave name=d interleave name=i d.src_0 ! queue ! audioconvert  ! i.sink_0  d.src_1 ! queue ! audioconvert  ! i.sink_1 i. ! audio. 
 ```
