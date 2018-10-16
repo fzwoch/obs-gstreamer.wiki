@@ -58,4 +58,14 @@ For instance, to capture `Mix9-10` on USB Channels 1-2, use this config:
 ```
 videotestsrc pattern=ball ! video. alsasrc name=audiosrc device=hw:1 ! audio/x-raw,channels=32,layout=interleaved,rate=48000 ! queue ! deinterleave name=d interleave name=i d.src_0 ! queue ! audioconvert  ! i.sink_0  d.src_1 ! queue ! audioconvert  ! i.sink_1 i. ! audio. 
 ```
+## Audinate Dante multicast flow
 
+**On Dante Controller:**
+
+Set up a stereo multicast flow and somehow figure out the multicast address for it. (You can use the snooper script in my [standalone project](https://github.com/Dregu/gst-dante-flow).) I tested this with the trial of Dante Via, we'll see if it works with the expensive stuff. I just hacked this together with netcat and messing with sample rates in aplay since the whole Dante protocol is a black box. If you only get white noise I guess Dante could be using some other sample rate or format too.
+
+**On OBS:**
+
+```
+udpsrc address=239.255.x.x port=4321 skip-first-bytes=9 ! audio/x-raw,channels=2,rate=48000,format=S24BE ! audio.
+```
