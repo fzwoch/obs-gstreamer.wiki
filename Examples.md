@@ -69,3 +69,19 @@ Set up a stereo multicast flow and somehow figure out the multicast address for 
 ```
 udpsrc address=239.255.x.x port=4321 skip-first-bytes=9 ! audio/x-raw,channels=2,rate=48000,format=S24BE ! audio.
 ```
+
+
+
+## RTSP Sources
+
+**On OBS: (h264)**
+Make note to change the credentials as necessary for your RTSP stream, and the url path, every RTSP device has a little different formatting to it, so find what works in VLC or your devices manual and then adjust at that point. admin:admin is the example of username:password, if you don't need those fields you can remove them. 
+```
+rtspsrc location="rtsp://admin:admin@192.168.14.114:554/1" latency=0 buffer-mode=auto ! rtph264depay ! h264parse ! d3d11h264dec ! video.
+```
+
+**On OBS: (h265)**
+Make note to change the credentials as necessary for your RTSP stream, and the url path, every RTSP device has a little different formatting to it, so find what works in VLC or your devices manual and then adjust at that point. admin:admin is the example of username:password, if you don't need those fields you can remove them. 
+```
+rtspsrc location="rtsp://admin:admin@192.168.14.114:554/1" latency=0 buffer-mode=auto ! rtph265depay ! h265parse ! d3d11h265dec ! video.
+```
