@@ -32,7 +32,7 @@ For example: C:\gstreamer\1.0\mingw_x86_64\bin\
 
     8. Open up OBS and go to add a source, you should see GStreamer as an option. For pulling in the camera feed, use this string: 
 
-rtspsrc location="rtsp://admin:[admin@192.168.14.114](mailto:admin@192.168.14.114):554/1" latency=0 buffer-mode=auto ! rtph264depay ! h264parse ! d3d11h264dec ! video.
+`rtspsrc location="rtsp://admin@192.168.14.114:554/1" latency=0 buffer-mode=auto ! rtph264depay ! h264parse ! d3d11h264dec ! video.`
 
 There is also the ability to decode using h265 if that is more ideal for your environment, see the video page of the wiki for that info.
 
